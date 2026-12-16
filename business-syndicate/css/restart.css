@@ -1,0 +1,84 @@
+/* Functional fixes for the private restart; original art direction is preserved. */
+:root { --fs-body: clamp(1rem, 1.2vw, 1.125rem); --fs-small: .875rem; --fs-kicker: .875rem; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 96px; }
+:where(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+section:focus { outline: none; }
+.skip-link { position: fixed; z-index: 500; top: 12px; left: 12px; padding: 12px 18px; color: #fff; background: #7A0F1A; transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.nav__apply { padding: .7em 1.4em; font-size: .875rem; }
+.nav__toggle { display: none; min-height: 44px; border: 1px solid var(--c-line); border-radius: 10px; color: var(--c-text); padding: 8px 14px; background: rgba(20,20,26,.8); font-size: .875rem; }
+.restart-note { margin-top: 1rem; text-align: center; color: var(--c-muted); font-size: .875rem; line-height: 1.6; }
+.form__success { text-align: left; }
+.form__success > * + * { margin-top: 1rem; }
+#consent-error { position: static; opacity: 1; transform: none; color: #ff8591; min-height: 1.4em; font-size: .875rem; }
+#application-draft { width: 100%; min-height: 200px; resize: vertical; padding: 14px; border: 1px solid var(--c-line); border-radius: var(--r-s); background: rgba(14,14,18,.85); color: var(--c-text); font: inherit; font-size: 1rem; line-height: 1.6; }
+.draft-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.form .field, .form__success { min-width: 0; }
+.form input, .form select { font-size: 1rem; }
+.field__error { font-size: .875rem; }
+.gallery { display: block; }
+.gallery__item { max-width: 900px; aspect-ratio: 16 / 9; margin-inline: auto; }
+.video-card[data-video-unavailable] { cursor: default; }
+.video-card__thumb::after { content: none; }
+.video-card[data-video-unavailable] .video-card__thumb::after { content: none; }
+.video-card__play { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: 12px 20px; min-height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3); color: #fff; background: rgba(10,10,12,.85); font: inherit; font-size: .875rem; cursor: pointer; }
+.video-card__availability { position: absolute; z-index: 2; bottom: 12px; left: 12px; right: 12px; padding: 8px 12px; border-radius: 8px; background: rgba(10,10,12,.85); color: var(--c-text); font-size: .875rem; }
+.review-player { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; background: #000; border: 0; object-fit: contain; }
+.location-details { display: grid; align-content: center; justify-items: center; gap: 20px; min-height: 280px; padding: 32px; text-align: center; }
+.location-details strong { font-family: var(--font-display); font-size: clamp(1.5rem,4vw,3rem); }
+.location-details .btn { white-space: normal; }
+.lightbox__frame img { max-height: 75svh; max-width: 90vw; object-fit: contain; }
+.hall--list { height: auto; overflow: visible; perspective: none; background: none; }
+.hall--list .hall__rails, .hall--list .hall__haze, .hall--list .hall__vign, .hall--list .hall__hint { display: none; }
+.hall--list .hall__stage { position: static; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; transform: none !important; transform-style: flat; }
+.hall--list .hof-card, .hall--list .hall__rafael { position: static; transform: none !important; width: auto; }
+.hall--list .hall__rafael { grid-column: 1 / -1; }
+.hall--list .hall__rafael-photo { margin-inline: auto; width: 220px; }
+@media (max-width: 1200px) { .nav__links { gap: 16px; } }
+@media (max-width: 980px) {
+  .nav__toggle { display: block; }
+  .nav.is-menu-open { background: rgba(10,10,12,.97); backdrop-filter: blur(22px); }
+  .nav.is-menu-open .nav__links { display: grid; position: absolute; top: 72px; left: 0; right: 0; padding: 20px var(--gutter) 28px; gap: 6px; background: rgba(10,10,12,.97); border-bottom: 1px solid var(--c-line); max-height: calc(100svh - 72px); overflow-y: auto; }
+  .nav__links a { padding: 12px; font-size: 1rem; }
+  .nav__logo { font-size: clamp(.7rem,1.7vw,.95rem); max-width: 48%; line-height: 1.5; }
+  .hall--list .hall__stage { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .nav__actions { gap: 8px; }
+  .nav__apply { padding: 10px 12px; font-size: .875rem; min-height: 44px; }
+  .nav__logo { font-size: .7rem; }
+  .nav__inner { gap: 10px; }
+  .kicker { letter-spacing: .12em; flex-wrap: wrap; }
+  .section__title, .final__title { overflow-wrap: anywhere; }
+  .mm-poster__wordmark { font-size: clamp(1.5rem,8vw,3rem) !important; line-height: 1.18; }
+  .countdown { gap: 10px; }
+  .countdown__cell { min-width: 0; flex: 1 1 calc(50% - 10px); }
+  .countdown__num { font-size: clamp(1.8rem,8vw,3rem); }
+  .form__consent { align-items: flex-start; }
+  .form__consent input { width: 22px; height: 22px; flex-shrink: 0; margin-top: 3px; }
+  .draft-actions > * { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .modal { padding: 24px 18px; width: calc(100vw - 24px); max-height: calc(100svh - 32px); overflow-y: auto; }
+  .modal__content { overflow-wrap: anywhere; }
+  .tariff__name { font-size: clamp(1.5rem,8vw,2.5rem); }
+  .tariff__price { font-size: clamp(1.3rem,7vw,2rem); }
+  .hof-card__cap b, .hof-card__essence { font-size: .875rem; }
+  .hof-card__cap span { font-size: .875rem; }
+  .hof-card__open { min-height: 44px; font-size: .875rem; }
+  .hall__rafael-role { font-size: .875rem; letter-spacing: .08em; }
+  .hall__stage { gap: 16px; }
+}
+@media (max-width: 380px) {
+  .hall__stage, .hall--list .hall__stage { grid-template-columns: 1fr; }
+  .hof-card__inner { max-width: 280px; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hall { height: auto; overflow: visible; perspective: none; background: none; }
+  .hall__rails, .hall__haze, .hall__vign, .hall__hint { display: none; }
+  .hall__stage { position: static; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 20px; transform: none !important; }
+  .hof-card, .hall__rafael { position: static; transform: none !important; width: auto; }
+  .hall__rafael { grid-column: 1 / -1; }
+}
